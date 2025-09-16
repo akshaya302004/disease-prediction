@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign in - Google</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Add SweetAlert2 for better alerts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="google-login-page">
+    <div class="google-container">
+        <div class="google-box">
+            <div class="google-header">
+                <div class="google-text-logo">
+                    <span style="color: #4285f4">G</span>
+                    <span style="color: #ea4335">o</span>
+                    <span style="color: #fbbc05">o</span>
+                    <span style="color: #4285f4">g</span>
+                    <span style="color: #34a853">l</span>
+                    <span style="color: #ea4335">e</span>
+                </div>
+                <h1>Sign in</h1>
+                <p>Use your Google Account</p>
+            </div>
+
+            <form class="google-form" id="googleLoginForm">
+                <div class="form-group">
+                    <input type="email" class="form-control google-input" placeholder="Email or phone" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" class="form-control google-input" placeholder="Password" required>
+                </div>
+
+                <div class="google-options">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="showPassword">
+                        <label class="form-check-label" for="showPassword">Show password</label>
+                    </div>
+                </div>
+
+                <div class="google-actions">
+                    <button type="submit" class="google-next-btn">Next</button>
+                </div>
+            </form>
+
+            <!-- Back button moved below the Next button -->
+            <div class="google-back-btn">
+                <a href="project.html" class="google-link">Back</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('showPassword').addEventListener('change', function() {
+            const passwordInput = document.querySelector('input[type="password"]');
+            passwordInput.type = this.checked ? 'text' : 'password';
+        });
+
+        document.getElementById('googleLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            Swal.fire({
+                icon: 'success',
+                title: 'Success!',
+                text: 'Successfully signed in with Google!',
+                confirmButtonColor: '#1a5f7a'
+            }).then(() => {
+                window.location.href = 'main.html'; // Redirect to main.html
+            });
+        });
+    </script>
+</body>
+</html>

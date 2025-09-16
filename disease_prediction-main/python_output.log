@@ -1,0 +1,5 @@
+{"disease": "Fungal infection", "description": "Fungal infection is a common skin condition caused by fungi.", "precautions": ["bath twice", "use detol or neem in bathing water", "keep infected area dry", "use clean cloths"], "medications": ["Antifungal Cream", "Fluconazole", "Terbinafine", "Clotrimazole", "Ketoconazole"], "diets": ["Antifungal Diet", "Probiotics", "Garlic", "Coconut oil", "Turmeric"], "workouts": ["Avoid sugary foods", "Consume probiotics", "Increase intake of garlic", "Include yogurt in diet", "Limit processed foods", "Stay hydrated", "Consume green tea", "Eat foods rich in zinc", "Include turmeric in diet", "Eat fruits and vegetables"]}
+
+---
+Full sys.argv: ['C:\\Users\\apoor\\OneDrive\\Desktop\\se\\ml_model\\predict.py', '{"symptoms":["itching","skin_rash"]}']
+Parsed input: {"symptoms":["itching","skin_rash"]}

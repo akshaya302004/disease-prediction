@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>HealthForecast - Disease Progression Forecasting</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      /* Adjust the main container to allow for better spacing */
+      .main-container {
+        display: flex;
+        min-height: 100vh;
+        padding: 20px;
+        position: relative;
+      }
+
+      .left-section {
+        flex: 1;
+        padding: 20px;
+        position: relative;
+      }
+
+      /* Make the heading sticky to stay visible */
+      .main-title {
+        font-size: 2.5rem;
+        color: #333;
+        position: sticky;
+        top: 20px;
+        z-index: 10;
+        background-color: #ffffff;
+        padding: 10px 0;
+        transition: top 0.3s ease;
+      }
+
+      /* Adjust the subtitle and feature list for better spacing */
+      .subtitle {
+        margin-top: 30px;
+        font-size: 1.2rem;
+        color: #666;
+      }
+
+      .feature-list {
+        margin-top: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .feature-item {
+        display: flex;
+        align-items: center;
+        font-size: 1.1rem;
+        color: #333;
+      }
+
+      .feature-item i {
+        margin-right: 10px;
+        color: #007bff;
+      }
+
+      /* Restore absolute positioning for symptom input box */
+      .symptom-input-box {
+        position: absolute;
+        bottom: 30px;
+        left: 50px;
+        width: 90%;
+        max-width: 500px;
+        background-color: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .symptom-input-box h4 {
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+
+      .symptom-input-box input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+
+      .symptom-input-box button {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: 500;
+      }
+
+      .symptom-result {
+        margin-top: 10px;
+        font-size: 0.9rem;
+        color: #333;
+      }
+
+      .detail-buttons {
+        margin-top: 10px;
+      }
+
+      .detail-buttons button {
+        margin: 5px;
+        padding: 8px 16px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 6px;
+      }
+
+      /* Styles for the logout button */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        background-color: #ffffff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-brand {
+        display: flex;
+        align-items: center;
+      }
+
+      .brand-logo {
+        margin-right: 10px;
+        color: #dc3545; /* Matching the logout button color */
+      }
+
+      .logout-btn {
+        background-color: #dc3545; /* Red color */
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: background-color 0.3s;
+      }
+
+      .logout-btn:hover {
+        background-color: #c82333; /* Darker red on hover */
+      }
+
+      /* Ensure the right section doesn't overlap */
+      .right-section {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .floating-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .card {
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-brand">
+        <i class="fas fa-heartbeat brand-logo"></i>
+        <span>HealthForecast</span>
+      </div>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+      <div class="left-section">
+        <h1 class="main-title">Personalized Disease Progression Forecasting</h1>
+        <div class="animated-text">
+          <span>Predict</span>
+          <span>Prevent</span>
+          <span>Protect</span>
+          <span>Personalize</span>
+        </div>
+        <p class="subtitle">Advanced AI-powered healthcare analytics for personalized disease progression forecasting</p>
+        
+        <!-- Healthcare Features -->
+        <div class="feature-list">
+          <div class="feature-item">
+            <i class="fas fa-chart-line"></i>
+            <span>Accurate Progression Tracking</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-user-md"></i>
+            <span>Expert Medical Insights</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-shield-alt"></i>
+            <span>Secure Health Data</span>
+          </div>
+        </div>
+
+        <!-- Symptom Input Box -->
+        <div class="symptom-input-box">
+          <h4>Enter Your Symptoms</h4>
+          <input type="text" id="symptomInput" placeholder="e.g., itching, skin_rash, fatigue">
+          <button onclick="analyzeSymptoms()">Forecast Disease</button>
+          <div class="symptom-result" id="result"></div>
+        </div>
+      </div>
+
+      <div class="right-section">
+        <div class="floating-cards">
+          <div class="card card-1">
+            <i class="fas fa-dna"></i>
+            <h3>Personalized Analysis</h3>
+            <p>AI-driven disease progression forecasting tailored to individual patients</p>
+          </div>
+          <div class="card card-2">
+            <i class="fas fa-brain"></i>
+            <h3>Machine Learning</h3>
+            <p>Advanced algorithms for accurate health predictions</p>
+          </div>
+          <div class="card card-3">
+            <i class="fas fa-hospital-user"></i>
+            <h3>Patient Care</h3>
+            <p>Comprehensive healthcare monitoring and support</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Animated text rotation
+      function analyzeSymptoms() {
+        console.log('analyzeSymptoms function triggered');
+        const symptoms = document.getElementById('symptomInput').value.trim().toLowerCase();
+        const resultBox = document.getElementById('result');
+
+        if (!symptoms) {
+            resultBox.textContent = "Please enter symptoms to forecast disease.";
+            return;
+        }
+
+        console.log('Sending payload:', { symptoms });
+        fetch('/predict', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ symptoms })
+        })
+        .then(response => {
+            console.log('Response status:', response.status);
+            if (!response.ok) {
+                return response.json().then(err => {
+                    throw new Error(`HTTP error! status: ${response.status}, message: ${err.error || 'Unknown error'}`);
+                });
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Received data:', data);
+            if (data.error) {
+                resultBox.textContent = data.error;
+            } else {
+                resultBox.textContent = `Predicted Disease: ${data.disease}`;
+                const buttonsContainer = document.createElement('div');
+                buttonsContainer.className = 'detail-buttons';
+                buttonsContainer.innerHTML = `
+                    <button onclick="showDetails('description', '${data.description.replace(/'/g, "\\'")}')">Description</button>
+                    <button onclick="showDetails('precautions', '${data.precautions.join(', ').replace(/'/g, "\\'")}')">Precautions</button>
+                    <button onclick="showDetails('diets', '${data.diets.join(', ').replace(/'/g, "\\'")}')">Diets</button>
+                    <button onclick="showDetails('workouts', '${data.workouts.join(', ').replace(/'/g, "\\'")}')">Workouts</button>
+                    <button onclick="showDetails('medications', '${data.medications.join(', ').replace(/'/g, "\\'")}')">Medications</button>
+                `;
+                resultBox.appendChild(buttonsContainer);
+            }
+        })
+        .catch(error => {
+            console.error('Frontend error:', error);
+            resultBox.textContent = "Error predicting disease. Please try again.";
+        });
+      }
+
+      function showDetails(type, details) {
+          alert(`${type.charAt(0).toUpperCase() + type.slice(1)}: ${details}`);
+      }
+
+      // Logout function
+      function logout() {
+          window.location.href = 'project.html';
+      }
+    </script>
+  </body>
+</html>
